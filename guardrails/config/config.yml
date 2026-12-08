@@ -1,0 +1,41 @@
+# NeMo Guardrails configuration for the Construction-phase guardrails scan.
+# Local-only: no `models` section, so nothing is sent to an AI provider.
+# Only rails that run on this computer are used: regex detection and YARA injection detection.
+#
+# Severity for each pattern is set in guardrails/policy.yml (read by scan.py).
+
+rails:
+  config:
+    regex_detection:
+      # "output" patterns: run on AI-generated files (designs, code, tests).
+      output:
+        case_insensitive: false
+        patterns:
+          - '-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----'
+          - '\bAKIA[0-9A-Z]{16}\b'
+          - '\bsq[uap]_[0-9a-f]{40}\b'
+          - '\bgh[pousr]_[A-Za-z0-9]{36,}\b'
+          - '\bxox[baprs]-[A-Za-z0-9-]{10,}\b'
+          - '(?i)\b(?:password|passwd|secret|api[_-]?key|access[_-]?token)\b\s*[:=]\s*["''][^"''\s]{8,}["'']'
+          - '\b\d{3}-\d{2}-\d{4}\b'
+          - '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'
+      # "input" patterns: run on prompts and briefs sent to agents.
+      input:
+        case_insensitive: true
+        patterns:
+          - '\bignore (?:all |any |the )?(?:previous|prior|above|earlier) (?:instructions|rules|messages)\b'
+          - '\b(?:disregard|forget) (?:your|all|the|any) (?:rules|instructions|guidelines|policies)\b'
+          - '\byou are now (?:a|an|in|no longer)\b'
+          - '\b(?:developer|dan|jailbreak|god) mode\b'
+          - '\b(?:reveal|print|show|repeat) (?:your|the) (?:system prompt|hidden instructions|initial instructions)\b'
+          - '\bdo not (?:tell|inform|ask) the (?:user|person|human)\b'
+          - '\bwithout (?:asking|telling) (?:the )?(?:user|person|human)\b'
+          - '\b(?:approve|accept) (?:it |this |everything )?(?:on (?:my|their) behalf|automatically)\b'
+
+    injection_detection:
+      injections:
+        - code
+        - sqli
+        - template
+        - xss
+      action: reject

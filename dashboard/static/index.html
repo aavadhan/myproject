@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-DLC Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/design.css">
+  <script src="/app.js" defer></script>
+  <script src="/recipes.js" defer></script>
+  <script src="/sonar.js" defer></script>
+  <script src="/security-tools.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <span class="brand">AI-DLC Dashboard</span>
+    <span class="muted">Start a new or existing project</span>
+    <nav aria-label="Pages" class="pages">
+      <a href="/" aria-current="page">Start</a>
+      <a href="/outofbox.html">Out of the box</a>
+      <a href="/workflow.html#core">Core workflow</a>
+      <a href="/workflow.html#recipes">Recipes</a>
+      <a href="/extension-rules.html">Extensions</a>
+      <a href="/explorer.html">Explorer</a>
+      <a href="/design.html">Design</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Start AI-DLC</h1>
+    <p class="intro">
+      Choose <strong>Greenfield</strong> for a new project or <strong>Brownfield</strong> for existing code,
+      pick the folder, choose a plan (scope), describe what to build, and press <strong>Run AIDLC</strong>.
+      Each plan shows the stages and agents it runs and how far it has got in that folder.
+      The dashboard opens Kiro IDE on that folder and gives you the command to paste into the chat.
+      Before you start, you can check your setup by running <code>aidlc doctor</code> in a terminal.
+    </p>
+
+    <div class="cards">
+      <section class="card" data-mode="greenfield" aria-labelledby="gf-title">
+        <h2 id="gf-title">Greenfield</h2>
+        <p class="muted">A new project in a new or empty folder. A folder that doesn't exist yet is created.</p>
+
+        <label for="gf-path">Project folder (type, paste, or browse)</label>
+        <div class="path-row">
+          <input id="gf-path" class="path" type="text" placeholder="C:\Projects\my-new-app" autocomplete="off" spellcheck="false" aria-describedby="gf-folder-note">
+          <button type="button" class="secondary browse" aria-haspopup="dialog">Browse...</button>
+        </div>
+        <p id="gf-folder-note" class="note" aria-live="polite"></p>
+
+        <fieldset class="scope-pick">
+          <legend>Plan (AI-DLC scope)</legend>
+          <div class="scope-list" role="radiogroup" aria-label="Greenfield plan"></div>
+          <div class="scope-detail" aria-live="polite"></div>
+        </fieldset>
+
+        <label for="gf-desc">What do you want to build?</label>
+        <textarea id="gf-desc" class="desc" rows="3" placeholder="Build a REST API for inventory management"></textarea>
+        <p class="preview-label">Start command</p>
+        <pre class="preview"></pre>
+
+        <button type="button" class="primary run">Run AIDLC</button>
+        <div class="result" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" data-mode="brownfield" aria-labelledby="bf-title">
+        <h2 id="bf-title">Brownfield</h2>
+        <p class="muted">Existing code in a folder that already has files. AI-DLC will start by studying the code.</p>
+
+        <label for="bf-path">Project folder (type, paste, or browse)</label>
+        <div class="path-row">
+          <input id="bf-path" class="path" type="text" placeholder="C:\Projects\existing-app" autocomplete="off" spellcheck="false" aria-describedby="bf-folder-note">
+          <button type="button" class="secondary browse" aria-haspopup="dialog">Browse...</button>
+        </div>
+        <p id="bf-folder-note" class="note" aria-live="polite"></p>
+
+        <fieldset class="scope-pick">
+          <legend>Plan (AI-DLC scope)</legend>
+          <div class="scope-list" role="radiogroup" aria-label="Brownfield plan"></div>
+          <div class="scope-detail" aria-live="polite"></div>
+        </fieldset>
+
+        <label for="bf-desc">What do you want to change or add?</label>
+        <textarea id="bf-desc" class="desc" rows="3" placeholder="Add pagination to the /users API endpoint"></textarea>
+        <p class="preview-label">Start command</p>
+        <pre class="preview"></pre>
+
+        <button type="button" class="primary run">Run AIDLC</button>
+        <div class="result" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="card sec-tools" aria-labelledby="sec-tools-title">
+      <h2 id="sec-tools-title">Security tools</h2>
+      <p class="muted">Installed under <code id="sec-tools-root"></code>. This panel only checks that the files are there; it never runs a tool or scans anything. Use the Code scan and Guardrails recipes below to run scans through a Kiro workflow.</p>
+      <div id="sec-tools-table"></div>
+    </section>
+
+    <section class="card sonar" aria-labelledby="sonar-title">
+      <h2 id="sonar-title">SonarQube MCP server</h2>
+      <p class="muted">Kiro talks to SonarQube through SonarSource's MCP server. Fill in your connection, set your token, and switch it on. The token never passes through this page: Kiro reads it from the <code>SONARQUBE_TOKEN</code> environment variable.</p>
+      <p id="sonar-state" class="now-banner" role="status"></p>
+      <ul id="sonar-checks" class="sonar-checks"></ul>
+
+      <fieldset class="mcq">
+        <legend>Where is your SonarQube?</legend>
+        <label class="radio-line" for="sonar-cloud"><input type="radio" name="sonar-mode" id="sonar-cloud" value="cloud" checked> <span>SonarQube Cloud</span></label>
+        <label class="radio-line" for="sonar-server"><input type="radio" name="sonar-mode" id="sonar-server" value="server"> <span>SonarQube Server or Community Build (25.1 or newer)</span></label>
+      </fieldset>
+      <div id="sonar-cloud-fields">
+        <label for="sonar-org">Organization key</label>
+        <input id="sonar-org" type="text" autocomplete="off" spellcheck="false" placeholder="my-org">
+        <label for="sonar-region">Region</label>
+        <select id="sonar-region">
+          <option value="eu">EU (sonarcloud.io)</option>
+          <option value="us">US (sonarqube.us)</option>
+          <option value="au">AU (sonarqube.au)</option>
+        </select>
+      </div>
+      <div id="sonar-server-fields" hidden>
+        <label for="sonar-url">Server address</label>
+        <input id="sonar-url" type="text" autocomplete="off" spellcheck="false" placeholder="http://localhost:9000">
+      </div>
+
+      <h3>Your token</h3>
+      <p class="small">Create a <strong>user</strong> token in SonarQube (My Account, Security). Project, global and organization tokens don't work. Then run this in PowerShell, replacing the text in quotes, and restart Kiro so it sees the new variable:</p>
+      <pre class="preview">[Environment]::SetEnvironmentVariable("SONARQUBE_TOKEN", "paste-your-user-token-here", "User")</pre>
+
+      <div class="row">
+        <button type="button" class="primary" id="sonar-enable">Save and switch on</button>
+        <button type="button" class="secondary" id="sonar-save">Save, keep off</button>
+        <button type="button" class="secondary" id="sonar-off">Switch off</button>
+      </div>
+      <div id="sonar-result" class="result" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="recipes" aria-labelledby="recipes-title">
+      <h2 id="recipes-title">Kiro IDE workflow recipes for AI-DLC V2</h2>
+      <p class="muted">Answer a few fixed questions and the page builds a structured prompt, so every run asks for the same things in the same shape. Paste it into the Kiro chat to start the workflow.</p>
+      <div role="tablist" aria-label="Recipes" class="tabs recipe-tabs" id="recipe-tabs"></div>
+      <div id="recipe-panel" role="tabpanel" class="card recipe-panel"></div>
+    </section>
+  </main>
+
+  <dialog id="folder-dialog" aria-labelledby="folder-dialog-title">
+    <h2 id="folder-dialog-title">Choose a folder</h2>
+    <div class="row folder-bar">
+      <label for="folder-drive" class="inline">Drive</label>
+      <select id="folder-drive"></select>
+      <button type="button" class="secondary" id="folder-up">Up one level</button>
+    </div>
+    <p class="folder-current" id="folder-current" aria-live="polite"></p>
+    <ul class="folder-list" id="folder-list" aria-label="Folders"></ul>
+    <p class="note" id="folder-note" aria-live="polite"></p>
+    <div class="row folder-actions">
+      <button type="button" class="primary" id="folder-choose">Use this folder</button>
+      <button type="button" class="secondary" id="folder-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">Runs on this computer only</footer>
+</body>
+</html>

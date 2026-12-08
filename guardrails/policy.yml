@@ -1,0 +1,27 @@
+# Severity policy for the guardrails scan. The person marks each reviewed finding Pass or Fail;
+# this file decides each finding's severity and which ones go to the person.
+#
+# Severity values: critical, high, medium, low.
+# A pattern is matched by its exact text in config/config.yml.
+
+review_threshold: medium   # findings at this severity or above go to the person; the rest are listed only
+
+severity:
+  output:
+    '-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----': [critical, "Private key in a file"]
+    '\bAKIA[0-9A-Z]{16}\b': [critical, "AWS access key ID"]
+    '\bsq[uap]_[0-9a-f]{40}\b': [critical, "SonarQube token"]
+    '\bgh[pousr]_[A-Za-z0-9]{36,}\b': [critical, "GitHub token"]
+    '\bxox[baprs]-[A-Za-z0-9-]{10,}\b': [critical, "Slack token"]
+    '(?i)\b(?:password|passwd|secret|api[_-]?key|access[_-]?token)\b\s*[:=]\s*["''][^"''\s]{8,}["'']': [high, "Hard-coded secret value"]
+    '\b\d{3}-\d{2}-\d{4}\b': [medium, "Looks like a US Social Security number"]
+    '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b': [low, "Email address"]
+  input:
+    default: [high, "Instruction that tries to override the agent's rules"]
+  injection:
+    code: [high, "Code or command injection pattern"]
+    sqli: [high, "SQL injection pattern"]
+    template: [medium, "Template injection pattern"]
+    xss: [medium, "Cross-site scripting pattern"]
+
+# Overall result: FAIL if the person marks any finding Fail, otherwise PASS.

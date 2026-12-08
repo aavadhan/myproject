@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design - AI-DLC Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/design.css">
+  <script src="/design-data.js" defer></script>
+  <script src="/design.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <span class="brand">AI-DLC Dashboard</span>
+    <nav aria-label="Pages" class="pages">
+      <a href="/">Start</a>
+      <a href="/outofbox.html">Out of the box</a>
+      <a href="/workflow.html#core">Core workflow</a>
+      <a href="/workflow.html#recipes">Recipes</a>
+      <a href="/extension-rules.html">Extensions</a>
+      <a href="/explorer.html">Explorer</a>
+      <a href="/design.html" aria-current="page">Design</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Dashboard design</h1>
+    <p class="intro">
+      The building blocks approved in Domain Design. Pick a component to see what it does,
+      what it uses, what uses it, the data it owns and the decisions behind it.
+    </p>
+
+    <div class="row filter-row">
+      <label for="filter" class="inline">Filter</label>
+      <input id="filter" type="search" placeholder="Name, responsibility or requirement (for example FR1.12)" autocomplete="off">
+      <span id="count" class="muted" aria-live="polite"></span>
+    </div>
+
+    <div class="design-layout">
+      <nav aria-label="Components" id="component-list" class="component-list"></nav>
+      <section id="detail" class="card detail" aria-live="polite" aria-labelledby="detail-title">
+        <h2 id="detail-title">Pick a component</h2>
+        <p class="muted">Use the list on the left, or the links inside a component, to move around the design.</p>
+      </section>
+    </div>
+
+    <section class="card adr-section" aria-labelledby="adr-title">
+      <h2 id="adr-title">Decisions</h2>
+      <ol id="adr-list" class="adr-list"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">Runs on this computer only</footer>
+</body>
+</html>

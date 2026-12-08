@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Out of the box - AI-DLC Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/design.css">
+  <link rel="stylesheet" href="/explorer.css">
+  <link rel="stylesheet" href="/workflow.css">
+  <link rel="stylesheet" href="/outofbox.css">
+  <script src="/outofbox.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <span class="brand">AI-DLC Dashboard</span>
+    <span class="muted" id="install-line"></span>
+    <nav aria-label="Pages" class="pages">
+      <a href="/">Start</a>
+      <a href="/outofbox.html" aria-current="page">Out of the box</a>
+      <a href="/workflow.html#core">Core workflow</a>
+      <a href="/workflow.html#recipes">Recipes</a>
+      <a href="/extension-rules.html">Extensions</a>
+      <a href="/explorer.html">Explorer</a>
+      <a href="/design.html">Design</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="row explorer-top">
+      <h1>Ships with AI-DLC</h1>
+      <span class="muted" id="updated" aria-live="polite"></span>
+      <button type="button" class="secondary" id="refresh">Refresh</button>
+    </div>
+    <p class="intro">What you get out of the box: the method, the machinery that runs it, the default agents, stages and scopes, and the checks and tools around them. Pick a number to jump to it.</p>
+    <div class="stat-grid overview" id="overview" aria-label="At a glance"></div>
+
+    <div role="tablist" aria-label="Out of the box" class="tabs" id="tabs"></div>
+    <section id="panel" role="tabpanel" class="panel" tabindex="0"></section>
+  </main>
+
+  <footer class="site-footer">Read-only view of this project's AI-DLC install. Runs on this computer only.</footer>
+</body>
+</html>
